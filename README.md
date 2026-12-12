@@ -1,6 +1,6 @@
 # 政常發揮｜債務危機・央行總裁篇
 
-[開啟遊戲](https://twelve-years-governance.courteousseal65.chatgpt.site/)　·　單人　·　每局八次決策　·　約五分鐘
+[開啟遊戲](https://twelve-years-governance.courteousseal65.chatgpt.site/)
 
 下載 `index.html` 就能用瀏覽器離線玩。查閱史料需要網路。遊戲不需要登入，結局圖鑑存在自己的瀏覽器。
 
@@ -18,6 +18,13 @@
 | 希臘 2015 | [Yannis Stournaras](https://www.bankofgreece.gr/en/news-and-media/press-office/news-list/news?announcement=034f5f14-2480-46fa-8b6a-5d3846c3db64) | 存戶急著提款，如何在[歐洲央行規定的額度和抵押品條件](https://www.ecb.europa.eu/press/pr/date/2015/html/pr150706.en.html)下維持銀行周轉？ |
 | 斯里蘭卡 2022–24 | [P. Nandalal Weerasinghe](https://www.cbsl.gov.lk/en/node/12244) | [政府暫停償付部分外債](https://www.elibrary.imf.org/view/journals/002/2023/116/article-A001-en.xml)後，怎麼穩住盧比，又不讓貸款利息壓垮小店？ |
 | 尚比亞 2024 | [Denny Kalyalya](https://www.bis.org/speeches/20240305-launch-monetary-policy-report) | [換債碰上乾旱](https://www.imf.org/en/News/Articles/2024/06/26/pr-24242-zambia-imf-completes-3rd-review-under-ecf-and-approves-augmentation)，進口用掉美元，央行要留多少外匯？ |
+
+## 玩完可以看什麼？
+
+- 進入選國畫面就能讀到生活例子和央行總裁的工作。每局做八次決定。
+- 結局用三顆星比較上任前後。還債壓力不增加、民生不變差、市場信心不下降，各得一顆星。星星看三個目標的變化，故事結局也考慮最後有多少錢可以用，以及銀行、存底或物價能不能撐住。
+- 遊戲會把每一題另外兩種做法各試一次，挑一個例子，解釋只改那一題會有什麼差別。其他七個決定維持原樣，先前選擇帶來的後續也會跟著重算。
+- 四國分別有[南韓造船廠的美元合約](https://www.bis.org/publications/policy-responses-dislocations-fx-swap-market-experience-korea.pdf#page=4)、[希臘退休金提款隊伍](https://www.theguardian.com/world/2015/jul/01/greek-pensioners-queue-at-dawn-as-banks-allow-them-to-withdraw-120)、[斯里蘭卡的燃油通行證](https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/2022/en/7_Chapter_03.pdf#page=4)和[尚比亞限電中的理髮店](https://www.itv.com/news/2024-11-10/zambia-running-dry-do-rich-nations-owe-the-countries-on-the-climate-frontline)的真實故事。附上小知識和來源，方便課堂討論。
 
 ## 怎麼看指標
 
