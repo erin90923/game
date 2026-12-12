@@ -1,28 +1,28 @@
-# 政常發揮｜債務危機・四國篇
+# 政常發揮｜債務危機・央行總裁篇
 
-[開始遊戲](https://twelve-years-governance.courteousseal65.chatgpt.site/)　·　單人　·　每局八次決策　·　約五分鐘
+[開啟遊戲](https://twelve-years-governance.courteousseal65.chatgpt.site/)　·　單人　·　每局八次決策　·　約五分鐘
 
-下載 `index.html` 後直接用瀏覽器開啟即可離線遊玩。查閱史料連結需要網路。遊戲不要求登入，只有已解鎖的結局圖鑑保存在自己的瀏覽器。
+下載 `index.html` 就能用瀏覽器離線玩。查閱史料需要網路。遊戲不需要登入，結局圖鑑存在自己的瀏覽器。
 
-## 四個國家，四場危機
+## 你是央行總裁
 
-| 玩家接手的時期 | 開局的難題 | 背景資料 |
+政府和債主談還款條件，央行要想辦法讓銀行繼續運作。每次從三個方案中選一項。涉及委員會、跨國協商或聯合監理時，你決定支持哪個提案，遊戲模擬提案獲採用的情境。選完會看到決策後果和當時的真實做法。
+
+| 劇本 | 當時的總裁 | 你要處理的兩難 |
 | --- | --- | --- |
-| 南韓 2008 | 銀行還美元的期限到了，國外卻不願續借。你要用政府信用擔保嗎？ | [國際清算銀行](https://www.bis.org/publications/policy-responses-dislocations-fx-swap-market-experience-korea.pdf#page=6)、[IMF](https://www.imf.org/en/news/articles/2015/09/28/04/53/pn09103) |
-| 希臘 2010–2012 | 赤字比預期大。要接受紓困，你願意把哪一筆支出刪掉？ | [歐洲穩定機制](https://www.esm.europa.eu/assistance/greece) |
-| 斯里蘭卡 2022–2024 | 美元快用完，燃料、藥物和到期外債怎麼排？ | [世界銀行](https://www.worldbank.org/en/news/statement/2022/07/28/world-bank-statement-on-sri-lanka)、[IMF](https://www.elibrary.imf.org/view/journals/002/2023/116/article-A001-en.xml) |
-| 尚比亞 2020–2024 | 違約後要跟各國政府和基金分別談判，還要應付旱災。 | [IMF 債務分析](https://www.elibrary.imf.org/view/journals/002/2023/256/article-A003-en.xml)、[債券交換與乾旱](https://www.imf.org/en/News/Articles/2024/06/26/pr-24242-zambia-imf-completes-3rd-review-under-ecf-and-approves-augmentation) |
+| 南韓 2008 | [李成太](https://www.bis.org/review/r090710c.pdf) | 銀行的美元短債到期，該先動用存底，還是爭取[美韓貨幣互換](https://www.federalreserve.gov/newsevents/pressreleases/monetary20081029b.htm)？ |
+| 希臘 2015 | [Yannis Stournaras](https://www.bankofgreece.gr/en/news-and-media/press-office/news-list/news?announcement=034f5f14-2480-46fa-8b6a-5d3846c3db64) | 存戶急著提款，如何在[歐洲央行規定的額度和抵押品條件](https://www.ecb.europa.eu/press/pr/date/2015/html/pr150706.en.html)下維持銀行周轉？ |
+| 斯里蘭卡 2022–24 | [P. Nandalal Weerasinghe](https://www.cbsl.gov.lk/en/node/12244) | [政府暫停償付部分外債](https://www.elibrary.imf.org/view/journals/002/2023/116/article-A001-en.xml)後，怎麼穩住盧比，又不讓貸款利息壓垮小店？ |
+| 尚比亞 2024 | [Denny Kalyalya](https://www.bis.org/speeches/20240305-launch-monetary-policy-report) | [換債碰上乾旱](https://www.imf.org/en/News/Articles/2024/06/26/pr-24242-zambia-imf-completes-3rd-review-under-ecf-and-approves-augmentation)，進口用掉美元，央行要留多少外匯？ |
 
-## 遊戲怎麼帶進報告
+## 怎麼看指標
 
-1. 開場可以問「明天要還一筆錢，今天卻只夠買藥或還債，你會先付哪一筆？」
-2. 每個人各自在自己的裝置選一國。八次決策都從三個方案選一個。上一題的結果和史實分開顯示，點「紀錄」可以隨時翻回去看。
-3. 結束後找同學比較。哪一次為了守住信用，犧牲了工作或公共服務？哪一次把還款留給了以後？如果能事先做一件事，想避免哪種風險？
+- 上面四格越高越好。南韓看美元周轉和外匯存底，希臘看歐元周轉和銀行承擔損失的能力，斯里蘭卡和尚比亞看外匯存底和物價穩定。四國都要顧市場信心和民生。
+- 債務壓力越低越好。這個數字反映模擬的還款壓力，不能當作政府欠款金額或債務占 GDP 比率。第 3、7 次決策後，達 65 會有額外壓力，42 以下會出現緩解效果。各國另有一次取決於早期選擇的專屬後續。
+- 點「紀錄」可回顧決策、變化與史實。人物對話、指標、後果與八種結局是遊戲推演。南韓的劇本聚焦銀行短期外債，南韓在這次危機中[避免了對外違約](https://www.imf.org/en/news/articles/2015/09/28/04/53/pn09103)。
 
-南韓的案例聚焦銀行短期外債和美元周轉，並未發生主權違約。另三國聚焦政府債務。角色以危機開始時的領導人為起點，跨政府的政策由玩家接續處理。人物對話、指標和八種結局是教學模擬。史料依時間順序顯示，沒有把玩家的決定當作史實。
+課堂討論可以從這個問題開始。當銀行手頭缺現金，跟銀行已經賠光了資本，央行再借它一筆錢分別會怎樣？
 
 ## 程式碼
 
-所有場景、像素圖、樣式和遊戲規則都在 `index.html`。`countries` 設定各國起點和延遲後果，`run` 依決策重算指標，`finale` 依最後的周轉、信用、民生和財政餘裕決定結局。選項效果是教學假設，並非經濟預測。
-
-網站使用 `node worker/build.mjs` 將網頁打包供 Sites 發布。部署至 GitHub Pages 也可直接使用根目錄的 `index.html`。
+劇本、像素圖、介面和規則都在 `index.html`。`countries` 設定各國的開局、指標和延遲效果，`run` 依選擇重算狀態，`pressure` 計算還款壓力，`finale` 判定結局。Sites 用 `node worker/build.mjs` 打包。GitHub Pages 可直接使用根目錄的 `index.html`。
