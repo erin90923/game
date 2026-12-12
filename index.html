@@ -255,6 +255,56 @@ p.turn19{margin-top:10px}
 }
 
 .wrap19 .watch19:empty{display:none}.wrap19 .watch19{margin-bottom:10px}.watch19 b{color:#954426}
+.compare20{margin-bottom:16px;padding:16px 20px;font-size:16px}
+.compareHead,.compareRound header{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.compareHead{justify-content:space-between}
+.compareHead span,.compareRound header span, .compareRound footer{font-weight:700;color:var(--muted);font-size:15px}
+.compareHead h2{font-size:23px}
+.rounds20{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+body .rounds20 button[data-round]{font-size:16px;padding:3px 1px;border-width:2px;border-radius:10px;box-shadow:0 3px var(--brown);white-space:nowrap}
+.rounds20 span{font:800 15px/1.4 system-ui;color:var(--green)}
+body .rounds20 button[aria-pressed=true]{background:var(--peach);box-shadow:inset 0 -4px #df773c;translate:0 2px}
+.rounds20 [aria-pressed=true] span{color:var(--ink)}
+.compareRound header{gap:5px 14px}
+.compareRound header h3{font-size:20px}
+.pair20{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.pair20>div{padding:10px 14px;border-radius:12px;border:2px solid #94cde1;background:#e1f4fc}
+.pair20 .then20{background:#edf8d9;border-color:#a8d57a}
+.pair20 b{display:block;color:var(--green);font-weight:900;margin:0 0 3px}
+.pair20 .then20 b{color:#305d28}
+.compare20 p{margin:0}
+.contrast20{padding:6px 12px;background:#ffebc3;border-radius:8px;font-weight:700}
+.why20{display:grid;grid-template-columns:8em 1fr;margin-top:9px}
+.why20 b{color:#884323}
+.compareRound footer{border-top:2px dashed var(--line);padding-top:8px;margin-top:10px}
+.compareRound footer a{white-space:nowrap;display:inline-block}
+@media(max-width:850px){
+ .rounds20{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .compare20{padding:12px}
+ .compareHead,.compareRound header{gap:3px}
+ .pair20{gap:8px}
+ .pair20>div{padding:8px}
+ .compareHead h2{font-size:20px}
+ .why20{display:block}
+}
+@media(max-width:540px){
+ .compare20{padding:11px;margin-bottom:12px}
+ .compareHead{display:block}
+ .compareHead h2{font-size:19px}
+ .compareHead span{display:block;margin-top:4px}
+ .compareRound header h3{font-size:18px}
+ .compare20 .rounds20{gap:8px 4px;margin:9px 0 14px}
+ body .rounds20 button[data-round]{font-size:14px}
+ .rounds20 span{font-size:13px}
+ .pair20{font-size:15px;line-height:1.5}
+ .pair20 strong{display:block;margin-bottom:4px}
+ .pair20 .mine20 p{font-size:14px;color:#495660}
+ .contrast20{font-size:15px}
+}
+@media(max-width:355px){
+ .pair20{grid-template-columns:1fr}
+ .rounds20 span{display:block}
+}
 </style>
 </head>
 <body class="welcome">
@@ -936,12 +986,594 @@ function review(country,chosen,v){
 }
 
 
+// 每一題用實際選項索引對照。對照說明依序對應劇本的三個選項。
+const comparisonSources={
+ "krSupply": [
+  "韓國央行統計",
+  "https://asianbondsonline.adb.org/publications/external/2010/The_Global_Crisis_and_Financial_Intermediation_in_Emerging_Market_Economies_BIS_Dec2010.pdf#page=266"
+ ],
+ "krAuction": [
+  "當年報導",
+  "https://economictimes.indiatimes.com/news/international/skorea-to-make-first-use-of-us-currency-swap-deal/articleshow/3762932.cms"
+ ],
+ "grCap": [
+  "希臘央行公告",
+  "https://www.bankofgreece.gr/en/news-and-media/press-office/news-list/news?announcement=8c5c1ba2-3055-4a47-9f1d-5554adc78b98"
+ ],
+ "slApp": [
+  "匯款服務",
+  "https://www.cbsl.gov.lk/en/node/11706"
+ ],
+ "slPrices": [
+  "央行年報",
+  "https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/aer/2023/en/Full_Text.pdf#page=25"
+ ],
+ "slMarket": [
+  "央行年報",
+  "https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/aer/2023/en/Full_Text.pdf#page=84"
+ ],
+ "slBudget": [
+  "施行一週年",
+  "https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/statistics/otherpub/information_series_note_20240913_printing_money_to_finance_government_budget_deficit.pdf#page=1"
+ ],
+ "slStock": [
+  "外匯統計",
+  "https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/statistics/sheets/press_20250131_external_sector_performance_December_2024_e.pdf#page=1"
+ ],
+ "zmRules": [
+  "尚比亞政策報告",
+  "https://www.imf.org/-/media/files/publications/cr/2024/english/1zmbea2024002-print-pdf.pdf#page=63"
+ ],
+ "zmAnnual": [
+  "央行年報",
+  "https://www.boz.zm/sites/default/files/2026-01/Bank_of_Zambia_2024_Annual_Report.pdf#page=29"
+ ],
+ "zmAug": [
+  "8 月會議",
+  "https://www.boz.zm/sites/default/files/migrated/2024/MPC-Statement-August-2024.pdf#page=1"
+ ],
+ "slLoans": [
+  "貸款統計",
+  "https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/monetary_policy_report_2024_february_e.pdf#page=25"
+ ]
+};
+const reportLabels={
+ krGov:"總裁演講",krRate:"降息公告",grTalk:"總裁報告",ecb:"歐洲央行年報",ecbCut:"擔保品公告",grTest:"銀行監理年報",ela:"緊急貸款規則",
+ slRate:"升息公告",slForex:"2022 年報",slJuly:"7 月外匯統計",slEase:"降息公告",slGuide:"央行業務報告",zmPolicy:"貨幣政策報告",zmNov:"11 月報告"
+};
+const comparisons={
+ "南韓": {
+  "start": 2,
+  "rows": [
+   {
+    "topic": "借美元",
+    "decision": "南韓政府宣布，10 月初前至少拿出 100 億美元，讓銀行和企業周轉。韓國央行也動用了外匯存底。",
+    "reason": "銀行手上有韓元，明天卻得還美元。國外的銀行突然不肯再借，等不到客戶下個月付款。",
+    "result": "10 月起，銀行真的能拿韓元去央行換美元，約好到期再換回來。",
+    "refs": [
+     "bis",
+     "krSupply"
+    ],
+    "notes": [
+     "當年也先提供美元。至於哪家銀行能先拿到，這份公告沒說。",
+     "當年也提供美元。這份公告沒有列出要拿哪些借據作保。",
+     "你先請銀行跟債主談，當年政府先拿出美元應急。"
+    ]
+   },
+   {
+    "topic": "換美元",
+    "decision": "韓國央行讓銀行出價競標，用韓元向央行換美元。",
+    "reason": "好幾家銀行都缺美元。讓大家自己報價，央行就能看出誰願意多付一點，趕快拿到錢。",
+    "result": "10 月到 12 月，央行分七次用自己的外匯存底換出約 103 億美元。",
+    "refs": [
+     "bis",
+     "krSupply"
+    ],
+    "notes": [
+     "你和央行都讓銀行出價競標。",
+     "你特別限制每家能拿多少。當年的紀錄寫了怎麼競標，沒說每家都分得到。",
+     "當年也分好幾次辦，沒有照遊戲裡的比例對半分。"
+    ]
+   },
+   {
+    "topic": "降利率",
+    "decision": "李成太主持的貨幣政策委員會決定，把利率從 5% 降到 4.25%。",
+    "reason": "國外訂單變少，銀行又不太敢放款。央行希望工廠借韓元發薪水時，利息能少一點。",
+    "result": "從 2008 年 10 月到隔年 2 月，央行共降息六次，降到 2%。市場利率也跟著下降，美元債仍得用美元還。",
+    "refs": [
+     "krRate",
+     "krGov"
+    ],
+    "notes": [
+     "你和當年的委員會都決定一次降到 4.25%。",
+     "你想先小幅降息，當年的委員會一次就降了 0.75 個百分點。",
+     "你想讓人願意存韓元，當年的委員會更擔心企業借不到錢。"
+    ]
+   },
+   {
+    "topic": "找美國",
+    "decision": "韓國央行和美國聯準會談好，最多可以拿韓元換 300 億美元，到期再換回來。",
+    "reason": "就像先跟親友講好，臨時缺錢可以借多少。這樣銀行急著還美元時，央行就不用全靠自己存的錢。",
+    "result": "10 月底談好，12 月才開始借給銀行。到隔年 1 月，五次合計借出約 164 億美元，沒有用完整筆額度。",
+    "refs": [
+     "fed",
+     "krSupply"
+    ],
+    "notes": [
+     "當年也分批借，從簽約到第一次借出隔了一個多月。",
+     "當年也是先談好額度，等到 12 月才動用。",
+     "你只用自己的存底，當年央行另外找美國當後援。"
+    ]
+   },
+   {
+    "topic": "等貨款",
+    "decision": "韓國央行讓銀行拿手上的出口票據作保，先借外幣。票據上寫著國外買家哪天該付錢。",
+    "reason": "貨已經出海，貨款卻還沒到。銀行能先借到外幣，就比較願意先墊錢給接單的小工廠。",
+    "result": "從 12 月到隔年 2 月，銀行透過這個辦法借了約 2 億美元，遠低於原先準備的 100 億美元。",
+    "refs": [
+     "bis",
+     "krSupply"
+    ],
+    "notes": [
+     "當年也接受出口票據。遊戲把審核手續簡化了。",
+     "你只收快到期的票據。這份統計沒有列出每張票據的到期日。",
+     "你訂了七成上限。這份統計只有總金額，看不出每張能借幾成。"
+    ]
+   },
+   {
+    "topic": "排時間",
+    "decision": "韓國央行先公布第一批美元貸款的日期和金額，讓銀行在 12 月 2 日出價競標。",
+    "reason": "銀行要排好哪天還債、哪天付貨款。提早知道哪一天有錢可借，才知道還缺幾天的周轉金。",
+    "result": "首批預計提供 40 億美元。從 12 月 2 日到隔年 1 月 20 日，一共辦了五次。",
+    "refs": [
+     "krAuction",
+     "krSupply"
+    ],
+    "notes": [
+     "當年也先告訴銀行哪天能借，以及最長能借多久。",
+     "當年先公告首批的日期和金額，沒承諾每週都會辦。",
+     "你想先問完每一家，當年央行公布日期後，讓銀行自己出價。"
+    ]
+   },
+   {
+    "topic": "借多久",
+    "decision": "韓國央行規定，這批美元貸款最長能借 88 天，到期要還。",
+    "reason": "如果每週都得再借一次，碰上年底大家都缺錢，銀行可能突然借不到。借久一點，就有時間等客戶付款。",
+    "result": "12 月開始放款，期限可以跨年。國際清算銀行的研究發現，用這批美元放款後，銀行換美元的額外成本下降了。",
+    "refs": [
+     "krAuction",
+     "bis"
+    ],
+    "notes": [
+     "當年確實可以借到隔年，但不能從期限看出多少家銀行借到跨年。",
+     "當年也分批借出，另外訂了每筆最長 88 天的限制。",
+     "你一週就要收回，當年最長可以借將近三個月。"
+    ]
+   },
+   {
+    "topic": "找鄰國",
+    "decision": "韓國央行跟中國央行談好互換貨幣，也擴大了和日本央行的互換額度。",
+    "reason": "如果進口商能用日圓付貨款，就能把手上的美元留著還債。欠的是美元，仍得照約定還美元。",
+    "result": "南韓最後沒有發生對外違約。到 2009 年初，經濟逐漸穩定，當時還有降息和美國提供的美元一起幫忙。",
+    "refs": [
+     "bis",
+     "imf"
+    ],
+    "notes": [
+     "你和當年的央行都找鄰國幫忙。",
+     "你想把還款日往後移，央行當天做的是增加可以換外幣的管道。",
+     "你讓銀行繼續借短期美元，當年的央行另外準備了其他貨幣。"
+    ]
+   }
+  ]
+ },
+ "希臘": {
+  "start": 7,
+  "rows": [
+   {
+    "topic": "領現金",
+    "decision": "在斯托納拉斯任內，希臘銀行拿合格的資產作保，向歐元區的央行借錢，應付一波波提款。",
+    "reason": "存戶今天想領錢，銀行借出去的房貸卻要十幾年才收得回來。銀行得先找到今天能用的歐元。",
+    "result": "2015 年上半年，約 450 億歐元流出希臘銀行。有些人把錢領回家存，有些人把錢匯到國外。",
+    "refs": [
+     "ecb",
+     "grTalk"
+    ],
+    "notes": [
+     "你也讓銀行拿合格的東西來抵押。",
+     "你管的是現鈔往哪裡送。央行的報告沒有列出分行的配送順序。",
+     "你先查缺口，當年的報告記下了銀行怎麼補錢，沒列出查核的先後。"
+    ]
+   },
+   {
+    "topic": "換擔保",
+    "decision": "歐洲央行取消了希臘公債的特別待遇。希臘央行改用緊急貸款幫符合條件的銀行周轉。",
+    "reason": "原本有紓困計畫，這些公債即使信用評等偏低也能作保。當時歐洲央行已經沒把握希臘能通過下一次審查。",
+    "result": "2 月 11 日起，這批公債不能再照舊拿去借錢。銀行更加依賴希臘央行的救急款。",
+    "refs": [
+     "ecb",
+     "grTalk"
+    ],
+    "notes": [
+     "你想換一樣東西作保，當時還有銀行改借救急款。",
+     "你和當年的希臘央行都用到了緊急貸款。",
+     "你先算價格。當時連這批公債能不能用，規定都變了。"
+    ]
+   },
+   {
+    "topic": "救哪家",
+    "decision": "希臘央行可以借救急款給有能力還錢、也拿得出擔保品的銀行。歐洲央行會審查額度。",
+    "reason": "手上暫時沒現金，借一筆就有機會撐過去。如果把家當全賣了還是還不起，再借一筆只會多一筆債。",
+    "result": "救急款一路用到夏天。6 月底，歐洲央行決定先不提高額度，希臘央行也就不能再多借出去。",
+    "refs": [
+     "ela",
+     "ecb"
+    ],
+    "notes": [
+     "你先確認銀行還得起，這也是當年的必要條件。題目裡的兩家銀行是遊戲情境。",
+     "你想分批查、分批借。當年規定誰符合資格，沒有指定審查的順序。",
+     "你想找歐洲的團隊一起查。當時由希臘央行放款，歐洲央行負責審查額度。"
+    ]
+   },
+   {
+    "topic": "借款上限",
+    "decision": "歐洲央行決定，希臘銀行能借的救急款總額維持在 6 月 26 日的上限。希臘央行得在額度內放款。",
+    "reason": "希臘跟債主的談判卡住了。銀行拿來作保的債券又跟政府能不能還錢有關，繼續加碼的風險變高了。",
+    "result": "希臘政府隨後讓銀行暫停營業，限制提款和部分匯款。直到 7 月 16 日，歐洲央行才提高額度。",
+    "refs": [
+     "ecb",
+     "grTalk"
+    ],
+    "notes": [
+     "你讓今天要付款的銀行優先。歐洲央行公布的是總額，沒有排各家銀行的順序。",
+     "你先照顧偏遠地區。歐洲央行的公告只訂總額，沒有指定現鈔要先送去哪裡。",
+     "你想多爭取一筆錢，當天上限沒有調高。還得再等兩個多星期。"
+    ]
+   },
+   {
+    "topic": "刷卡",
+    "decision": "希臘政府限制提款和部分匯款，國內還是可以刷卡消費。希臘央行記錄了大家怎麼改用其他方式付錢。",
+    "reason": "許多人同時搶著領錢，銀行的現鈔會很快用完。刷卡時，錢從客人的帳戶轉給店家，雙方都不用拿現鈔。",
+    "result": "刷卡和轉帳變得更普遍。7 月 20 日銀行恢復營業後，提款限制還在。",
+    "refs": [
+     "grTalk",
+     "ecb"
+    ],
+    "notes": [
+     "你想先保住刷卡功能，當時也有更多人改用刷卡。",
+     "你想幫提款機補鈔。當時政府也從另一頭下手，限制提款。",
+     "你先顧薪水，央行的資料記下了付款習慣的改變，沒有列出轉帳的優先順序。"
+    ]
+   },
+   {
+    "topic": "打幾折",
+    "decision": "歐洲央行維持救急款上限，也調低了部分擔保品能借到的金額。",
+    "reason": "如果政府付不出錢，跟政府有關的債券就可能跌價。央行少借一點，萬一收到的錢變少，還有餘裕。",
+    "result": "銀行拿同樣的債券只能借到較少的錢。7 月 16 日總額度才調高，每家能借多少仍要看擔保品。",
+    "refs": [
+     "ecbCut",
+     "ecb"
+    ],
+    "notes": [
+     "你幫銀行補擔保品，歐洲央行則調整每張能借多少。",
+     "你也讓借款金額跟著擔保品的價值調整。",
+     "你找股東補錢，這次歐洲央行先調整借款條件。到年底，銀行也真的向投資人籌了錢。"
+    ]
+   },
+   {
+    "topic": "補缺口",
+    "decision": "歐洲央行檢查四家大銀行，試算景氣變差、更多人繳不出貸款時，銀行還差多少錢。",
+    "reason": "如果房貸真的收不回來，借來的救急款早晚要還。銀行需要一筆能拿來吸收損失的本錢。",
+    "result": "最壞情境下，四家合計缺 144 億歐元。這是試算。年底前缺口補齊了，其中兩家也用到政府援助。",
+    "refs": [
+     "grTest",
+     "grTalk"
+    ],
+    "notes": [
+     "當年也有投資人出錢，還有兩家銀行需要政府幫忙。",
+     "當年也先查貸款，接著用試算結果決定要補多少錢。",
+     "當年也找股東補錢。報告沒有說其中多少要留給小店。"
+    ]
+   },
+   {
+    "topic": "還款",
+    "decision": "希臘央行提出申請，12 月初救急款上限調降了 78 億歐元，降到 779 億歐元。",
+    "reason": "存戶把錢存回來，銀行又能找到其他資金，就不用一直靠緊急貸款周轉。",
+    "result": "從 7 月 20 日重新開門到年底，超過 20 億歐元回到銀行。救急款的需求減少了，提款限制還沒全解除。",
+    "refs": [
+     "grTalk",
+     "grCap"
+    ],
+    "notes": [
+     "你讓存款回流快的銀行先還。希臘央行調低的是整體上限，沒公布各家還錢的順序。",
+     "你讓能自行借錢的銀行先停借。希臘央行也逐步減少救急款，沒有一次全部收回。",
+     "你想替還缺錢的銀行多爭取一期。當時救急款繼續開放，但總額度縮小了。"
+    ]
+   }
+  ]
+ },
+ "斯里蘭卡": {
+  "start": 0,
+  "rows": [
+   {
+    "topic": "大升息",
+    "decision": "威拉辛格上任後，央行貨幣委員會一次把兩項主要利率各調高 7 個百分點。",
+    "reason": "進口油和食物愈來愈貴。央行擔心大家怕明天更貴，急著借錢搶買，讓更多東西跟著漲。",
+    "result": "可倫坡當年 9 月的物價仍比一年前高 69.8%。隔年 9 月漲幅降到 6.3%。漲得慢了，東西還是比去年貴。",
+    "refs": [
+     "slRate",
+     "slPrices"
+    ],
+    "notes": [
+     "你和當年的委員會都選擇一次大幅升息。",
+     "你分兩次調，當年的委員會決定一次調足。",
+     "你想等一個月，當年的委員會擔心再等會更難控制物價。"
+    ]
+   },
+   {
+    "topic": "暫停還債",
+    "decision": "斯里蘭卡政府宣布暫停償還部分外債，準備跟債主重談。這件事由政府決定，央行還得處理美元短缺。",
+    "reason": "政府手上的外幣快用完了。把美元拿去還債，買油、買藥的錢就更少。",
+    "result": "到了 5 月，有一批債券過了最後付款期限，政府仍沒付錢，正式違約。民眾還是得排隊加油。",
+    "refs": [
+     "sl"
+    ],
+    "notes": [
+     "你讓醫院先換美元。政府暫停還債，沒有保證哪一家醫院能先換到錢。",
+     "你想先把帳目說清楚。當時政府還得跟債主談，哪些錢可以晚一點還。",
+     "你想每週留點錢救急。政府暫停還債的公告沒有替央行訂出每週的配額。"
+    ]
+   },
+   {
+    "topic": "管匯率",
+    "decision": "央行每天公布銀行之間換美元的參考價，也規定當天可以上下調多少。",
+    "reason": "如果早上和下午的匯率差太多，進口商早上談好的價錢，下午可能就付不起了。",
+    "result": "銀行換匯時有了每天可用的價格範圍。這項措施維持近十個月，到 2023 年 3 月 7 日才取消。",
+    "refs": [
+     "slForex",
+     "slGuide"
+    ],
+    "notes": [
+     "你和當年的央行都限制一天能變動多少。",
+     "你給銀行多一點調價空間。央行當時仍每天劃出範圍。",
+     "你先試一週，當年的做法維持了好幾個月。"
+    ]
+   },
+   {
+    "topic": "寄錢回家",
+    "decision": "央行當時已有「Lanka Remit」服務，海外家人能用手機把錢直接匯進當地帳戶或電子錢包。",
+    "reason": "家人急著用錢，少跑一趟就差很多。錢透過銀行匯回來，國內銀行也有更多外幣能用。",
+    "result": "7 月海外工作者匯回的錢比 6 月稍多。光看總額，無法知道每戶等了多久，也無法確定增加多少跟這項服務有關。",
+    "refs": [
+     "slApp",
+     "slJuly"
+    ],
+    "notes": [
+     "你也想加快入帳。這項服務早在 2 月就推出了，比威拉辛格上任還早。",
+     "你想讓大家比手續費。央行 2 月推出的服務，重點是用手機就能匯。",
+     "你想增加領現金的地點。央行 2 月推出的服務，讓家人多了直接收款的管道。"
+    ]
+   },
+   {
+    "topic": "放寬匯率",
+    "decision": "3 月 7 日起，央行停止每天公布參考價和變動範圍，讓銀行依照市場買賣情況報價。",
+    "reason": "想買美元的人多，價格就會往上。銀行能跟著調價，比較有機會找到願意把美元賣出來的人。",
+    "result": "2022 年底換 1 美元約要 363 盧比，2023 年底約要 324 盧比。這一年盧比反而升值了。",
+    "refs": [
+     "slGuide",
+     "slMarket"
+    ],
+    "notes": [
+     "你和當年的央行都讓銀行有更多訂價空間。",
+     "你打算慢慢放寬，央行選定一天直接取消。",
+     "你想保留原本的限制，央行那個月就取消了。"
+    ]
+   },
+   {
+    "topic": "降利率",
+    "decision": "央行貨幣委員會在 6 月降息後，7 月又把兩項主要利率各調低 2 個百分點。",
+    "reason": "物價漲得慢了，店家卻還背著很重的利息。央行希望銀行也能調低貸款利率，讓店家借得起錢進貨。",
+    "result": "從 6 月到年底，央行累計降了 6.5 個百分點。年底銀行新貸款的平均利率降到約 14.4%，比一年前少了 11.8 個百分點。",
+    "refs": [
+     "slEase",
+     "slPrices",
+     "slLoans"
+    ],
+    "notes": [
+     "你也選擇一次降多一點。",
+     "你想小幅試試看，委員會 7 月一次降了 2 個百分點。",
+     "你想再等一等，委員會從 6 月就開始降息。"
+    ]
+   },
+   {
+    "topic": "墊錢",
+    "decision": "國會通過新法，原則上禁止央行直接借錢給政府填補預算缺口，只有少數法定例外。",
+    "reason": "假設早餐店每天只做一百個飯糰，大家手上的錢變多，飯糰卻沒變多，價格就可能被抬高。政府一直靠央行出錢也有這種風險。",
+    "result": "一年後，央行回顧這段期間，政府在沒有靠央行補預算缺口的情況下，仍能照常運作。",
+    "refs": [
+     "slLaw",
+     "slBudget"
+    ],
+    "notes": [
+     "你也守住了不能隨便墊錢的原則。",
+     "你借給銀行周轉，新法管的是政府能不能直接找央行借。",
+     "你想讓大家看清楚舊帳，新法還限制了政府以後怎麼借。"
+    ]
+   },
+   {
+    "topic": "存美元",
+    "decision": "政府跟債主換新債券，重訂還款條件。央行在這一年也從市場買進外幣，存著備用。",
+    "reason": "還款日改了，進口燃料和藥品還是得付錢。平常多留一些外幣，下次就比較不怕換不到美元。",
+    "result": "官方存著備用的外幣等資產從 2023 年底約 44 億美元增加到 2024 年底約 61 億美元。這是全年累積的結果，部分資金仍有使用條件。",
+    "refs": [
+     "slbond",
+     "slStock"
+    ],
+    "notes": [
+     "你和央行都趁有機會時買進外幣。",
+     "你先讓工廠買。年度統計只看得出央行有買進，沒列出誰優先。",
+     "你另外想把盧比收回來。光看年底存了多少外幣，無法判斷回收多少。"
+    ]
+   }
+  ]
+ },
+ "尚比亞": {
+  "start": 1,
+  "rows": [
+   {
+    "topic": "賣美元",
+    "decision": "卡利亞利亞任內，尚比亞央行把手上的一部分美元拿到市場賣，減緩當地貨幣貶值的壓力。",
+    "reason": "礦產出口賺進來的美元變少，進口商還是得買油。大家搶著換美元，汽油換算成當地的錢就更貴了。",
+    "result": "央行賣美元，也讓銀行少拿一些錢出來放款。匯率壓力一度減輕，但銀行互相借錢的利息變貴了。",
+    "refs": [
+     "zmFX"
+    ],
+    "notes": [
+     "你想讓油商先換到美元。當時有賣美元的紀錄，沒說這艘油船優先。",
+     "你和當年的央行都賣出一部分美元，報告沒列出每天的配額。",
+     "你先把美元留下來，央行當時已經拿出一部分來賣。"
+    ]
+   },
+   {
+    "topic": "留幾元",
+    "decision": "尚比亞央行把銀行要留下的準備金比率從 17% 提高到 26%。適用這條規定的存款每 100 元要多留 9 元。",
+    "reason": "銀行手上能借出去的錢少了，市場上能拿去搶買美元的錢也會變少。央行想減輕當地貨幣貶值的壓力。",
+    "result": "銀行周轉變緊，互相借錢的利息上升。有的銀行得向央行借一晚，隔天再還。",
+    "refs": [
+     "zmPolicy",
+     "zmFX"
+    ],
+    "notes": [
+     "你和當年央行一樣，一次多留 9 元。",
+     "你想分幾次提高，央行一次就調到 26%。",
+     "你維持 17 元，央行要求銀行每 100 元再多留 9 元。"
+    ]
+   },
+   {
+    "topic": "升利率",
+    "decision": "卡利亞利亞主持的貨幣政策委員會把利率從 11% 調高到 12.5%。",
+    "reason": "當地貨幣跌價，買進口商品就要多掏錢。央行想讓存錢更有吸引力，減少急著換美元的人。",
+    "result": "物價壓力沒有消失。三個月後，旱災也讓食物變貴，委員會再把利率提高到 13.5%。",
+    "refs": [
+     "zmPolicy",
+     "zmFX"
+    ],
+    "notes": [
+     "你和委員會都決定升到 12.5%。",
+     "你想先升一點，委員會一次升了 1.5 個百分點。",
+     "你想看看前一次調整的效果，委員會決定繼續升息。"
+    ]
+   },
+   {
+    "topic": "比匯率",
+    "decision": "央行訂了換匯新規定。不到 100 萬美元的交易，要照銀行等合格業者掛出來的價格辦。",
+    "reason": "買一樣的美元，先看得到各家的價格，才知道去哪裡換比較划算。銀行也得跟別家競爭。",
+    "result": "尚比亞向國際貨幣基金報告，新規定上路後，銀行買進和賣出美元的價差縮小，匯率起伏也變小了。",
+    "refs": [
+     "zmRules"
+    ],
+    "notes": [
+     "你也讓大家先看到買價和賣價。",
+     "你想改善銀行之間的交易。央行同時要求小額交易照公開價格辦。",
+     "你想給銀行適應時間，當年 5 月已經推出新規定。"
+    ]
+   },
+   {
+    "topic": "遇旱災",
+    "decision": "貨幣政策委員會把利率從 12.5% 調高到 13.5%。",
+    "reason": "升息不能讓水庫多一滴水。委員會擔心的是，電和食物漲價以後，連搭車、剪頭髮也跟著漲。",
+    "result": "物價還是繼續上漲。到了 8 月，停電讓企業更難做生意，委員會暫停升息。",
+    "refs": [
+     "zmPolicy",
+     "zmNov"
+    ],
+    "notes": [
+     "你和委員會都升到 13.5%，想防止更多東西跟著漲。",
+     "你想先減輕公司的負擔，委員會那次更擔心物價。",
+     "你想小幅調整，委員會當時升了整整 1 個百分點。"
+    ]
+   },
+   {
+    "topic": "換新債",
+    "decision": "尚比亞政府和債主完成換債，改按新條件還錢。央行還要設法存下外幣，應付往後的支出。",
+    "reason": "就像跟銀行談好房貸可以慢慢還，這個月的電費照樣要繳。水庫缺水，從國外買電還得用外幣。",
+    "result": "到了 9 月底，尚比亞達成和國際貨幣基金約好的外匯存底目標，進口電力仍讓美元需求增加。",
+    "refs": [
+     "zmend",
+     "zmRules",
+     "zmAnnual"
+    ],
+    "notes": [
+     "你也提早準備外幣，公開報告沒有逐筆列出買進日期。",
+     "你讓買電的公司先換。報告記錄了進口電力的壓力，沒說哪家公司先換。",
+     "你在試算兩筆款項撞期的情況。真實報告列的是全國存底目標。"
+    ]
+   },
+   {
+    "topic": "大停電",
+    "decision": "貨幣政策委員會讓利率維持在 13.5%，先看之前的升息有多少效果。",
+    "reason": "物價還在漲，但礦場停電就沒收入。這時候再提高利息，可能讓公司更難發薪水。",
+    "result": "停電和物價的壓力都還在。到了 11 月，委員會決定再升息，把利率調到 14%。",
+    "refs": [
+     "zmAug",
+     "zmNov"
+    ],
+    "notes": [
+     "你和委員會都先讓利率維持不變。",
+     "你想立刻再升，當年委員會等到 11 月才升。",
+     "你想降息減輕公司負擔，當年委員會先暫停升息。"
+    ]
+   },
+   {
+    "topic": "再升息",
+    "decision": "貨幣政策委員會把利率從 13.5% 調到 14%，也把停電對經濟的影響列入考量。",
+    "reason": "電費調高，進口又變貴。委員會擔心漲價持續太久，但升得太多，企業也可能撐不住。",
+    "result": "12 月物價仍比一年前高 16.7%，高過央行希望的 6% 到 8%。升息需要時間，也沒辦法馬上解決缺電。",
+    "refs": [
+     "zmNov",
+     "zmAnnual"
+    ],
+    "notes": [
+     "你和委員會決定的利率一樣。下次何時停，還得看物價怎麼變。",
+     "你選擇維持原利率，當年委員會又升了 0.5 個百分點。",
+     "你也想小幅升息。當年委員會升了 0.5 個百分點。"
+    ]
+   }
+  ]
+ }
+};
+function compareRound(country,choices,i){
+ const e=country.story[i],choice=choices[i],picked=e.options[choice];
+ const {decision,reason,result,refs,notes}=comparisons[country.name].rows[i];
+ const year=country.name==="斯里蘭卡"?(i<4?2022:i<7?2023:2024):country.years;
+ const date=e.date.includes("年")?e.date:year+" 年 "+e.date;
+ return `<article class="compareRound">
+  <header><span>第 ${i+1} 題 · ${date}</span><h3>${e.title}</h3></header>
+  <div class="pair20">
+    <div class="mine20"><b>你的選擇（模擬）</b><strong>${picked[0]}</strong><p>${picked[3]}</p></div>
+    <div class="then20"><b>當時的做法</b><p>${decision}</p></div>
+  </div>
+  <p class="contrast20">${notes[choice]}</p>
+  <div class="why20"><b>為什麼這樣做？</b><p>${reason}</p></div>
+  <div class="why20"><b>後來怎麼了？</b><p>${result}</p></div>
+  <footer>資料來源 ${refs.map(k=>source(k,reportLabels[k])).join("　")}</footer>
+ </article>`;
+}
+function compareHistory(country,choices){
+ const {rows,start}=comparisons[country.name];
+ return `<section class="panel compare20" aria-labelledby="historyHeading">
+  <div class="compareHead"><h2 id="historyHeading">${pic("book")} 你和當年的央行怎麼選？</h2><span>${country.bank}總裁 · ${country.role}</span></div>
+  <div class="rounds20" role="group" aria-label="選一題看當年的做法">${rows.map((row,i)=>`<button type="button" data-round="${i}" aria-pressed="${i===start}" aria-controls="compareBody"><span>${i+1}</span> ${row.topic}</button>`).join("")}</div>
+  <div id="compareBody" aria-live="polite" aria-atomic="true">${compareRound(country,choices,start)}</div>
+ </section>`;
+}
+
 const app=document.getElementById('app'), cover=document.getElementById('cover'), pop=document.getElementById('popup');
 const byId=id=>document.getElementById(id);
 let c=countries[0], picks=[],mode="home",unlocked=[];
 try{unlocked=JSON.parse(localStorage.getItem("governor4")||"[]").filter(Number.isInteger)}catch{}
 const button=(a,t,cls="")=>`<button class="${cls}" data-act="${a}">${t}</button>`;
-function source(key){const [name,url]=sources[key];return `<a href="${url}" rel="noopener noreferrer" target="_blank">${name} ↗</a>`}
+function source(key,label){const [name,url]=sources[key]||comparisonSources[key];return `<a href="${url}" rel="noopener noreferrer" target="_blank">${label||name} ↗</a>`}
 function historyOf(e){return `<p class="source"><b>歷史上</b>${e.history} ${source(e.ref)}</p>`}
 function heading(t,extra=""){return `<nav><b>政常發揮</b><strong>${t}</strong>${extra}${button('exit','回首頁')}</nav>`}
 function show(html,state){
@@ -975,6 +1607,7 @@ function render(){
   return show(head+`<section class="end">
     <div class="panel endTitle">${pic(badge)}<div><span class="ribbon">${c.name} · 模擬結局</span><h2>${title}</h2>
     <p>${story}${id===3?"這一局要特別留意"+c.buffer+"。":""}</p></div></div>
+    ${compareHistory(c,picks)}
     <div class="wrap19">${review(c,picks,row.v)}${localStory(c)}</div>
     <div class="actions">${button("again","再玩一次","primary")}${button("countries","換個國家","secondary")}${button("gallery","結局圖鑑")}</div></section>`,"end");
  }
@@ -1025,6 +1658,12 @@ function act(key){
  if(mode==="play"&&key.startsWith("pick")){picks.push(Number(key.at(-1)));render()}
 }
 document.addEventListener("click",e=>{
+ const tab=e.target.closest("button[data-round]");
+ if(tab&&mode==="end"){
+  for(const item of app.querySelectorAll("button[data-round]"))item.setAttribute("aria-pressed",String(item===tab));
+  byId("compareBody").innerHTML=compareRound(c,picks,Number(tab.dataset.round));
+  return;
+ }
  const b=e.target.closest("button[data-act]");
  if(b&&!(b.classList.contains("option")&&e.detail>1))act(b.dataset.act);
 });
