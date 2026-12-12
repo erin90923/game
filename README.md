@@ -22,6 +22,7 @@
 ## 玩完可以看什麼？
 
 - 進入選國畫面就能讀到生活例子和央行總裁的工作。每局做八次決定。
+- 結局的「你和當年的央行怎麼選？」可以切換八題，左邊是你選的做法和遊戲裡的後果，右邊是當年的決定。下方會解釋原因、後續和資料來源。真實政策常由委員會、政府或其他央行共同決定，並非每一題都有總裁本人的選票紀錄。真實結果也可能受到其他政策、景氣和天災影響。
 - 結局用三顆星比較上任前後。還債壓力不增加、民生不變差、市場信心不下降，各得一顆星。星星看三個目標的變化，故事結局也考慮最後有多少錢可以用，以及銀行、存底或物價能不能撐住。
 - 遊戲會把每一題另外兩種做法各試一次，挑一個例子，解釋只改那一題會有什麼差別。其他七個決定維持原樣，先前選擇帶來的後續也會跟著重算。
 - 四國分別有[南韓造船廠的美元合約](https://www.bis.org/publications/policy-responses-dislocations-fx-swap-market-experience-korea.pdf#page=4)、[希臘退休金提款隊伍](https://www.theguardian.com/world/2015/jul/01/greek-pensioners-queue-at-dawn-as-banks-allow-them-to-withdraw-120)、[斯里蘭卡的燃油通行證](https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/2022/en/7_Chapter_03.pdf#page=4)和[尚比亞限電中的理髮店](https://www.itv.com/news/2024-11-10/zambia-running-dry-do-rich-nations-owe-the-countries-on-the-climate-frontline)的真實故事。附上小知識和來源，方便課堂討論。
@@ -36,4 +37,4 @@
 
 ## 程式碼
 
-劇本、像素圖、介面和規則都在 `index.html`。`countries` 設定各國的開局、指標和延遲效果，`run` 依選擇重算狀態，`pressure` 計算還款壓力，`finale` 判定結局。Sites 用 `node worker/build.mjs` 打包。GitHub Pages 可直接使用根目錄的 `index.html`。
+劇本、像素圖、介面和規則都在 `index.html`。`countries` 設定各國的開局、指標和延遲效果，`run` 依選擇重算狀態，`pressure` 計算還款壓力，`finale` 判定結局。`comparisons` 依劇本和題號收錄史實與對照說明，`compareRound` 依玩家選項顯示，與計分分開。Sites 用 `node worker/build.mjs` 打包。GitHub Pages 可直接使用根目錄的 `index.html`。
