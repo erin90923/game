@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#bde5f3">
-<title>政常發揮｜2008 南韓外債危機</title>
-<meta name="description" content="2008 年秋天，首爾。扮演南韓總統李明博，做八個決定，看看能不能讓銀行還得出美元、工廠發得出薪水。">
+<title>政常發揮｜債務危機・四國篇</title>
+<meta name="description" content="接手南韓、希臘、斯里蘭卡或尚比亞。八次決策，試著在還債和照顧民生之間找到出路。">
 <style>
 *{box-sizing:border-box}
 body,h1,h2,h3,p{margin:0}
@@ -695,7 +695,7 @@ const countries=[
   crisis:"銀行的美元快用完了",hook:"雷曼兄弟倒閉後，借不到新美元的銀行，拿什麼還舊債？",
   outcome:"南韓最後避開對外違約，經濟在 2009 年初逐漸企穩。關鍵是銀行短期外債集中到期，美元一時借不到。",ref:"imf",
   link:{at:6,from:3,paths:[
-   ["上回談成的美韓互換派上用場。央行可以把換來的美元借給銀行。",[8,3,0,0]],
+   ["先前談成的美韓互換派上用場。央行可以把換來的美元借給銀行。",[8,3,0,0]],
    ["你留著沒動的互換額度，正好能補年底這波還款。",[12,2,1,0]],
    ["你先前決定不用美韓互換。現在只能從剩下的外匯裡分，市場又開始緊張。",[-10,-5,0,0]]]},
   last:"如果銀行一直靠短期美元過日子，下次市場不肯續借，誰要先拿出現金？"},
@@ -805,7 +805,7 @@ function render(){
     <p><b>${c.last}</b></p><div class="actions">${button("again","再玩一次","primary")}${button("countries","換個國家","secondary")}${button("gallery","結局圖鑑")}</div></section>`,"end");
  }
  const e=c.story[n];
- const context=n===0?`<h3>${pic("book")} 開局 · ${c.role}</h3><p>${c.hook}</p><p>${e.tip||e.history} ${source(e.ref)}</p>`:`<div class="meta">上回你選了</div>${feedback(n)}`;
+ const context=n===0?`<h3>${pic("book")} 開局 · ${c.role}</h3><p>${c.hook}</p><p>${e.tip||["", "政府收入不夠支付當年的支出，差額就叫赤字。年年靠借錢補，沒還的部分就累積成債務。","旅客帶來外匯。觀光收入減少，政府和企業就少了一個能拿到美元的管道。","國際債券是政府向投資人借錢的方式。就算本金還沒到期，沒按時付息也可能違約。"][countries.indexOf(c)]} ${source(e.ref)}</p>`:`<div class="meta">上回你選了</div>${feedback(n)}`;
  show(head+`<div class="layout ${n?"has-result":""}"><section class="panel scene">
    <div class="meta"><span>${c===countries[0]?"2008 年 ":""}${e.date}</span>${e.place} · 決策現場</div>
    <h2>${e.title}</h2>
