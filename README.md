@@ -1,46 +1,28 @@
-# 政常發揮
+# 政常發揮｜債務危機・四國篇
 
-[開啟遊戲](https://twelve-years-governance.courteousseal65.chatgpt.site)。也可直接開啟 `index.html` 離線遊玩，線上排行榜需要連線。
+[開始遊戲](https://twelve-years-governance.courteousseal65.chatgpt.site/)　·　單人　·　每局八次決策　·　約五分鐘
 
-## 單人快玩
+下載 `index.html` 後直接用瀏覽器開啟即可離線遊玩。查閱史料連結需要網路。遊戲不要求登入，只有已解鎖的結局圖鑑保存在自己的瀏覽器。
 
-- 按「開始遊戲」，選國家後按「上任」。每年從三張政策卡中選一張，再回應一次事件。4 年共 8 次決定，危機與後續都算在原本的 4 則事件之內。預算不足會在年底轉成借款。
-- 每個人各自遊玩。第四年結束直接揭曉故事結局與「你的施政風格」，可以同國再玩或換個國家。
-- 單人快玩和完整版每局從 8 張世界情勢卡抽 2 張，改變政策成效與事件機率。12 國有各自的壓力條，地方政策或對應類別能減壓。年底壓力達 75，民生與穩定會下降。烏克蘭的模擬援助逐月倒數，外交、治理和地方政策可換取展延。
-- 地方與國際事件混合抽取。選擇會改變後續，例如出租港口可能引發定價權爭議。結局會考慮關鍵決定、常用政策和指標變化。事件使用像素角色，對話為遊戲情境，沒有引用真人發言。
-- 每日挑戰也採四年任期，排行榜依規則版本分開計算。
+## 四個國家，四場危機
 
-## 完整版
+| 玩家接手的時期 | 開局的難題 | 背景資料 |
+| --- | --- | --- |
+| 南韓 2008 | 銀行還美元的期限到了，國外卻不願續借。你要用政府信用擔保嗎？ | [國際清算銀行](https://www.bis.org/publications/policy-responses-dislocations-fx-swap-market-experience-korea.pdf#page=6)、[IMF](https://www.imf.org/en/news/articles/2015/09/28/04/53/pn09103) |
+| 希臘 2010–2012 | 赤字比預期大。要接受紓困，你願意把哪一筆支出刪掉？ | [歐洲穩定機制](https://www.esm.europa.eu/assistance/greece) |
+| 斯里蘭卡 2022–2024 | 美元快用完，燃料、藥物和到期外債怎麼排？ | [世界銀行](https://www.worldbank.org/en/news/statement/2022/07/28/world-bank-statement-on-sri-lanka)、[IMF](https://www.elibrary.imf.org/view/journals/002/2023/116/article-A001-en.xml) |
+| 尚比亞 2020–2024 | 違約後要跟各國政府和基金分別談判，還要應付旱災。 | [IMF 債務分析](https://www.elibrary.imf.org/view/journals/002/2023/256/article-A003-en.xml)、[債券交換與乾旱](https://www.imf.org/en/News/Articles/2024/06/26/pr-24242-zambia-imf-completes-3rd-review-under-ecf-and-approves-augmentation) |
 
-- 選擇 12 個開局之一，以上任時的現任領導人姓名展開模擬任期。各地使用自己的內閣職稱與人選。現任官員可查閱職務來源。每張人事卡均顯示本局方案的能力、協調與監督風險。
-- 任期最多四年，共 48 個月。每月從五張施政手牌選一項可執行政策，其中至少一項屬於治理或制度改革，也可以維持現況。每月手牌有兩至三項本國專屬政策。每季會調整施政重點，開放一項限定方案並降低相關政策的成本。
-- 地圖、案頭、合約和新聞採用所選地區的地名與機構。16 篇有後續分支的地方事件以可查的真實背景設計，各有兩條分支，在決定後兩至四個月帶出後續。「小知識」直接顯示白話背景及來源。居民心聲、決定與結果屬於遊戲情境。
-- 案頭每兩個月有一件請示，左滑拒絕、右滑答應，亦可用按鈕。注意外資合約與採購文件的附約，清廉較低時更容易碰到陷阱。
-- 年中通常有兩到四次突發事件，還有年終決定。某些選擇會在幾個月後帶出不同後續。事件選項會先列出可能的好處、代價或誰會受影響。談判承諾會在期限到時查核。洪水需在 30 秒內分配三支救援隊。第二、三年分別面對一次危機和一次任期審查，順序每局重抽。第三年底選交接方向，第四年底完成交棒。
-- 任期結束可改任繼任者，接手前任的財政、建設、派系、指標與承諾。
-- 每日挑戰以 UTC 午夜換日，玩家使用相同的國家、手牌與基本事件表。各人的決定仍可能引出不同分支。伺服器重算成績，同一瀏覽器保留當日最佳分數。
+## 遊戲怎麼帶進報告
 
-## 人口、經濟與全球排名
+1. 開場可以問「明天要還一筆錢，今天卻只夠買藥或還債，你會先付哪一筆？」
+2. 每個人各自在自己的裝置選一國。八次決策都從三個方案選一個。上一題的結果和史實分開顯示，點「紀錄」可以隨時翻回去看。
+3. 結束後找同學比較。哪一次為了守住信用，犧牲了工作或公共服務？哪一次把還款留給了以後？如果能事先做一件事，想避免哪種風險？
 
-- 使用 2024 年作為 12 國共同的現實基準。左欄顯示當年人口、名目 GDP、人均 GDP、實質年成長率，另列本局的模擬人口與 GDP。人均 GDP 為 GDP 除以同一畫面的人口。
-- 全球榜以美元計價的名目 GDP 排序，涵蓋 212 個有資料的經濟體。名目 GDP 採聯合國統計司 2026 年 1 月發布的當年美元表。北韓是聯合國估算。台灣採主計總處 2026 年 11 月公布的修訂數。坦尚尼亞用大陸本土與桑吉巴數值加總。 [聯合國統計司](https://unstats.un.org/unsd/snaama/Downloads) · [台灣主計總處](https://ws.dgbas.gov.tw/001/Upload/464/relfile/10854/236907/enewstotal11511.pdf#page=5)
-- 人口及出生、死亡率採世界銀行 2024 年資料，台灣採內政部戶籍統計。實質 GDP 年成長率採世界銀行、台灣主計總處及韓國銀行發布的北韓估算。 [世界銀行人口](https://data.worldbank.org/indicator/SP.POP.TOTL) · [出生率](https://data.worldbank.org/indicator/SP.DYN.CBRT.IN) · [死亡率](https://data.worldbank.org/indicator/SP.DYN.CDRT.IN) · [GDP 成長](https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG) · [台灣內政部](https://www.ris.gov.tw/documents/data/5/2/DemographicQuarterly_Winter2024.pdf#page=8) · [韓國銀行](https://www.korea.net/Government/Briefing-Room/Press-Releases/view?articleId=8215&insttCode=A110427&type=O)
-- 局內 GDP 隨經濟指標增減，每點等於基準 GDP 的 1%。本局排名拿這個估算值和其他經濟體的 2024 年 GDP 比較。局內人口基於各地的歷史人口、出生及死亡率，再依遊戲狀態更新。
+南韓的案例聚焦銀行短期外債和美元周轉，並未發生主權違約。另三國聚焦政府債務。角色以危機開始時的領導人為起點，跨政府的政策由玩家接續處理。人物對話、指標和八種結局是教學模擬。史料依時間順序顯示，沒有把玩家的決定當作史實。
 
-## 姓名參考
+## 程式碼
 
-現任領導人與內閣職務查核於 2026 年 12 月 11 日，內閣來源可點選遊戲內的「查證職務」。國情設定、政策結果、內閣候選人與人物對話皆為遊戲模擬。
+所有場景、像素圖、樣式和遊戲規則都在 `index.html`。`countries` 設定各國起點和延遲後果，`run` 依決策重算指標，`finale` 依最後的周轉、信用、民生和財政餘裕決定結局。選項效果是教學假設，並非經濟預測。
 
-- 越南。[越南工商部](https://moit.gov.vn/en/news/general-secretary-to-lam-elected-president-of-the-socialist-republic-of-vietnam.html)
-- 印尼。[印尼內閣秘書處](https://setkab.go.id/en/press-statement-of-president-of-the-republic-of-indonesia-after-the-submission-of-the-nominee-for-vice-president-of-the-republic-of-indonesia-for-the-remainder-of-the-2024-2029-term-to-the-spe/)
-- 奈及利亞。[奈及利亞總統府](https://statehouse.gov.ng/)
-- 肯亞。[肯亞總統府](https://www.president.go.ke/administration/office-of-the-president/)
-- 孟加拉。[孟加拉總統府](https://bangabhaban.gov.bd/pages/biographies/6940327035ce18e1c055d99a)
-- 菲律賓。[菲律賓總統通訊辦公室](https://pco.gov.ph/news_releases/a-season-of-hope-and-service-pbbm-puts-filipino-families-at-the-heart-of-christmas/)
-- 埃及。[埃及總統府](https://www.presidency.eg/EN/)
-- 玻利維亞。[玻利維亞總統府](https://presidencia.gob.bo/index.php/presidente-de-bolivia/)
-
-- 北韓。[中國外交部會談公告](https://www.fmprc.gov.cn/web/zyxw/202612/t20261201_12070971.shtml)
-- 中國。[中國外交部](https://www.fmprc.gov.cn/eng/xw/wsrc/202612/t20261211_12077755.html)
-- 台灣。[中華民國總統府](https://www.president.gov.tw/Page/5)
-- 烏克蘭。[烏克蘭總統府](https://president.gov.ua/en)
+網站使用 `node worker/build.mjs` 將網頁打包供 Sites 發布。部署至 GitHub Pages 也可直接使用根目錄的 `index.html`。
